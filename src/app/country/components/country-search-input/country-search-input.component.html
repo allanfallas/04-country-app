@@ -1,0 +1,11 @@
+
+    <input type="text" class="input input-bordered mr-2 w-56"
+    [placeholder]="placeholder()"    
+    autofocus
+    #textSearch
+    (keyup.enter)="value.emit(textSearch.value)"
+    (keyup)="inputValue.set(textSearch.value)"
+    [value]="inputValue()"
+    />
+
+    <button (click)="value.emit(textSearch.value)" class="btn btn-primary">Buscar</button>

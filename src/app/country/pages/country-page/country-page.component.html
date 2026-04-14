@@ -1,0 +1,9 @@
+@if ( countryResource.error()) {
+    <app-not-found></app-not-found>
+}
+@if ( countryResource.isLoading() ) {
+
+}
+@if( countryResource.hasValue() ) {
+    <app-country-information [country]="countryResource.value()![0]"></app-country-information>
+}

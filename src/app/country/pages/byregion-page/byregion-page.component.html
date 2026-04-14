@@ -1,0 +1,15 @@
+<div class="row gap-2 mt-2">
+
+    <app-country-search-input placeholder="Buscar por region"></app-country-search-input>
+    <div class="col-span-12 mt-5">
+        @for (item of serviceRegions(); track item) {
+        <button (click)="selectRegion(item)" class="btn ml-2"
+            [class.btn-primary]="item == selectedRegion()">{{item}}</button>
+        }
+    </div>
+    <section class="mt-5">
+        <app-country-list [countries]="countrySource.value() ?? []"></app-country-list>
+
+    </section>
+
+</div>

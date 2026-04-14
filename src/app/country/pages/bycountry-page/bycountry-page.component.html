@@ -1,0 +1,17 @@
+<div class="gap-2 mt-2">
+
+    <app-country-search-input 
+    placeholder="Buscar por capital" 
+    initialValue="query()"
+    (value)="query.set($event)"></app-country-search-input>
+
+
+    <section class="mt-5">
+        <app-country-list 
+        [errorMessage]="countryResource.error()"
+        [isEmpty]="countryResource.value()?.length === 0"
+        [isLoading]="countryResource.isLoading()"
+        [countries]="countryResource.value() ?? []"></app-country-list>
+    </section>
+
+</div>
